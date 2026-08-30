@@ -1,0 +1,216 @@
+/* ==========================================================================
+   RetroMine — responsive.css
+   Breakpoints follow the original site's scale: 450 / 520 / 650 / 720 /
+   980 / 1030 / 1500. Mobile-first.
+   ========================================================================== */
+
+/* ---------- ≥ 450px ---------- */
+@media (min-width: 450px) {
+  .hero {
+    padding: 0;
+  }
+
+  .hero-island {
+    padding: 7rem 2rem 3.5rem;
+  }
+}
+
+/* ---------- ≥ 520px ---------- */
+@media (min-width: 520px) {
+  .header-inner {
+    padding: 0.75rem 1.5rem;
+  }
+
+  .section {
+    padding: 0 1.5rem;
+  }
+
+  .shop-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .shop-grid[data-count="1"] {
+    max-width: 18rem;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Личный кабинет: рамка с головой слева сверху, данные справа */
+  .cabinet-grid {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- ≥ 650px ---------- */
+@media (min-width: 650px) {
+  .section-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-desc {
+    font-size: 1.125rem;
+  }
+
+  .site-footer {
+    padding: 2.75rem 2.25rem 2.25rem;
+  }
+}
+
+/* ---------- ≥ 720px ---------- */
+@media (min-width: 720px) {
+  .hero-island {
+    padding: 8rem 3rem 4.5rem;
+    border-radius: 0 0 2rem 2rem;
+  }
+
+  /* Rank cards: always expanded on desktop (accordion is mobile-only) */
+  .rank-body {
+    max-height: none;
+    overflow: visible;
+    transition: none;
+  }
+
+  .rank-chevron {
+    display: none;
+  }
+
+  .rank-cols {
+    grid-template-columns: 3fr 2fr;
+    gap: 1.75rem;
+  }
+
+  .tut-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tut-card {
+    padding: 2rem 2.25rem;
+  }
+
+  /* «Личный кабинет»: full button with the label from 720px up */
+  .account-btn {
+    width: auto;
+    height: auto;
+    padding: 0.5rem 0.875rem;
+  }
+
+  .account-btn span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- ≥ 980px ---------- */
+@media (min-width: 980px) {
+  /* Hero: text on the left, statue on the right */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    gap: 2.5rem;
+    align-items: end;
+  }
+
+  .hero-art {
+    display: flex;
+  }
+
+  .hero-statue {
+    max-height: 30rem;
+  }
+
+  .footer-wrap {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .site-footer {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+  }
+
+  .footer-brand {
+    align-items: flex-start;
+    flex: 1 1 18rem;
+  }
+
+  .footer-col {
+    align-items: flex-start;
+    flex: none;
+  }
+}
+
+/* ---------- ≥ 1030px: desktop navigation ---------- */
+@media (min-width: 1030px) {
+  .main-nav {
+    display: flex;
+  }
+
+  .burger-btn {
+    display: none;
+  }
+
+  .shop-grid {
+    max-width: 52rem;
+  }
+
+  .rank-progress .rp-step {
+    min-width: 6.25rem;
+    padding: 0.75rem 0.875rem;
+  }
+}
+
+/* ---------- ≥ 1500px ---------- */
+@media (min-width: 1500px) {
+  .hero-island {
+    padding: 9rem 4rem 5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  }
+
+  .hero-statue {
+    max-height: 34rem;
+  }
+}
+
+/* ---------- Very small screens ---------- */
+@media (max-width: 400px) {
+  .brand-name {
+    font-size: 1.25rem;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+  }
+
+  .hero-ip {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .rank-head {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .rank-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .rank-price strong {
+    font-size: 0.9375rem;
+  }
+}

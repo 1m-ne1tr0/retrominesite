@@ -1,0 +1,38 @@
+[
+  {
+    "nick": "1m_ne1tr0",
+    "privilege": "Гегемон",
+    "playtimeMinutes": 14280,
+    "kills": 1284,
+    "deaths": 312,
+    "lastSeen": "2026-08-30T10:46:55.654Z",
+    "twoFA": true,
+    "online": true,
+    "salt": "8429206e8b0de008b5801624b919e016",
+    "hash": "ab14b7a5158e3d76ba9ec86d1db29c7130751d4da725de702dce7ecc90576d0cc839ac9de86659c4247a29268f44e6cec6e4f33e91cdfec540a3e129b439d3bc"
+  },
+  {
+    "nick": "s0nd3r",
+    "privilege": "Канцлер",
+    "playtimeMinutes": 9760,
+    "kills": 903,
+    "deaths": 401,
+    "lastSeen": "2026-08-29T07:58:55.654Z",
+    "twoFA": true,
+    "online": false,
+    "salt": "ba5557509cfb04f747d3b26b4d485fab",
+    "hash": "25de167c984a99f248ead1038e3f2dee273038599b4b04f967835e9be2cdff359f300a036357e26590510828d5f0abbe2386af1c4264ad6a259d373751bb0f99"
+  },
+  {
+    "nick": "Morsonovich",
+    "privilege": "Министр",
+    "playtimeMinutes": 7115,
+    "kills": 654,
+    "deaths": 388,
+    "lastSeen": "2026-08-28T05:58:55.654Z",
+    "twoFA": false,
+    "online": false,
+    "salt": "d944124c0f5e7b9c7a6972717fa2028a",
+    "hash": "44408c2abc2d5cacbedbb7480ba6eafbec13ed4703d1b9d4e3918e887cf22d9cf307d6ea53e335398a361c287be2d09c87f6c89cf1b8e4417701ae1833804a85"
+  }
+]

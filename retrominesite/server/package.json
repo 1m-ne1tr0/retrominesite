@@ -1,0 +1,14 @@
+{
+  "name": "retromine-site-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static hosting + realtime API (личный кабинет, «Обновления и Новости», реакции) for the RetroMine site. No dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "hash-password": "node tools/hash-password.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

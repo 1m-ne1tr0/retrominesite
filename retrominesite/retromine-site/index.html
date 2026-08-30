@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>RetroMine — военно-политический Minecraft-сервер</title>
+  <meta name="description" content="RetroMine — военно-политический сервер Minecraft Java Edition 1.21.4+: реальная карта мира, политика, дипломатия, экономика и серверный ресурспак." />
+  <script>
+    /* Theme bootstrap — dark theme by default (ТЗ §4), persisted choice is respected. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('retromine.theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="RetroMine — на главную">
+          <img src="assets/icons/logo.png" alt="RetroMine" class="brand-logo" width="40" height="40" />
+          <span class="brand-name">RetroMine</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="#updates" class="nav-link" data-i18n="nav_updates">Обновления и Новости</a>
+          <a href="#shop" class="nav-link" data-i18n="nav_donate">Донат</a>
+          <a href="GITBOOK_URL_PLACEHOLDER" class="nav-link" data-placeholder-link data-i18n="nav_docs">Документация</a>
+          <a href="https://map.retromine.fun" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav_map">Онлайн карта</a>
+          <a href="https://discord.gg/Pkc2mbRM7" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav_help">Помощь</a>
+          <a href="GITBOOK_RULES_URL_PLACEHOLDER" class="nav-link" data-placeholder-link data-i18n="nav_rules">Правила</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="accountBtn" class="btn btn-primary account-btn" type="button" data-i18n-aria="cabinet_btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span data-i18n="cabinet_btn">Личный кабинет</span>
+          </button>
+          <label class="lang-switch">
+            <svg class="lang-ico" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <select data-lang-select aria-label="Язык сайта">
+              <option value="ru">RU</option>
+              <option value="en">EN</option>
+              <option value="uk">UK</option>
+            </select>
+          </label>
+          <button id="themeToggle" class="icon-btn" type="button" data-i18n-aria="aria_theme_toggle">
+            <svg class="ico-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="ico-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.342-.215.825-.003.803.401"/></svg>
+          </button>
+          <button id="menuToggle" class="icon-btn burger-btn" type="button" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="aria_menu_open">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+
+    <!-- ===== HERO (orange island, like the original hero) ===== -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero-island">
+        <canvas id="heroParticles" aria-hidden="true"></canvas>
+        <div class="hero-grid">
+        <div class="hero-content">
+          <h1 id="hero-title" class="hero-title">RetroMine</h1>
+          <p class="hero-lead" data-i18n="hero_lead">Военно-политический сервер Minecraft</p>
+          <p class="hero-desc" data-i18n="hero_desc">Поддержка версий 1.21.4+, реальная карта мира и серверный ресурспак.</p>
+          <div class="hero-chips">
+            <span class="chip chip-dark">Java Edition · 1.21.4+</span>
+            <span class="chip chip-dark" data-i18n="chip_rp">Серверный ресурспак</span>
+          </div>
+          <div class="hero-ip">
+            <span class="ip-label" data-i18n="ip_label">IP сервера</span>
+            <code class="ip-value" id="serverIp">play.retromine.fun</code>
+            <button class="icon-btn copy-btn" id="copyIp" type="button" data-i18n-aria="aria_copy_ip">
+              <svg class="copy-ico" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>
+          <div class="hero-ctas">
+            <a href="#start" class="btn btn-primary btn-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .87.95 1.39 1.68.92l10.02-6.86a1.1 1.1 0 0 0 0-1.84L9.68 4.22A1.1 1.1 0 0 0 8 5.14Z"/></svg>
+              <span data-i18n="cta_play">Играть</span>
+            </a>
+            <a href="https://map.retromine.fun" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+              <span data-i18n="cta_map">Онлайн карта</span>
+            </a>
+            <a href="#shop" class="btn btn-primary btn-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span data-i18n="cta_donate">Донат</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <img class="hero-statue" src="assets/art/statue.png" alt="" width="360" height="900" />
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SHOP / DONATE ===== -->
+    <section id="shop" class="section shop" aria-labelledby="shop-title">
+      <h2 id="shop-title" class="section-title" data-i18n="shop_title">Донат</h2>
+      <p class="section-sub" data-i18n="shop_sub">Привилегии, кейсы, валюта и другие товары.</p>
+
+      <div class="tabs" role="tablist" aria-label="Категории магазина">
+        <button class="tab" role="tab" id="tab-privileges" aria-selected="true" aria-controls="shopGrid" data-cat="privileges" data-i18n="tab_privileges">Привилегии</button>
+        <button class="tab" role="tab" id="tab-cases" aria-selected="false" aria-controls="shopGrid" tabindex="-1" data-cat="cases" data-i18n="tab_cases">Кейсы</button>
+        <button class="tab" role="tab" id="tab-currency" aria-selected="false" aria-controls="shopGrid" tabindex="-1" data-cat="currency" data-i18n="tab_currency">Валюта</button>
+        <button class="tab" role="tab" id="tab-other" aria-selected="false" aria-controls="shopGrid" tabindex="-1" data-cat="other" data-i18n="tab_other">Другое</button>
+      </div>
+
+      <div id="shopGrid" class="shop-grid" role="tabpanel" aria-labelledby="tab-privileges">
+        <!-- rendered by js/shop.js -->
+        <noscript>
+          <p class="noscript-note" data-i18n="noscript">Включите JavaScript, чтобы увидеть товары магазина.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===== PRIVILEGES / RANKS ===== -->
+    <section id="ranks" class="section ranks" aria-labelledby="ranks-title">
+      <h2 id="ranks-title" class="section-title" data-i18n="ranks_title">Привилегии</h2>
+      <p class="section-sub" data-i18n="ranks_sub">Шесть степеней — от Дипломата до Гегемона. Команды и бонусы каждой группы.</p>
+
+      <div class="rank-progress" aria-hidden="true">
+        <div class="rp-step"><img src="assets/items/sword_stone.png" alt="" width="32" height="32" loading="lazy"><span>Дипломат</span><small>100 ₽</small></div>
+        <span class="rp-arrow" aria-hidden="true">→</span>
+        <div class="rp-step"><img src="assets/items/sword_iron.png" alt="" width="32" height="32" loading="lazy"><span>Депутат</span><small>250 ₽</small></div>
+        <span class="rp-arrow" aria-hidden="true">→</span>
+        <div class="rp-step"><img src="assets/items/sword_gold.png" alt="" width="32" height="32" loading="lazy"><span>Сенатор</span><small>500 ₽</small></div>
+        <span class="rp-arrow" aria-hidden="true">→</span>
+        <div class="rp-step"><img src="assets/items/sword_diamond.png" alt="" width="32" height="32" loading="lazy"><span>Министр</span><small>800 ₽</small></div>
+        <span class="rp-arrow" aria-hidden="true">→</span>
+        <div class="rp-step"><span class="icon-wrap rp-glint-wrap"><img src="assets/items/sword_diamond.png" alt="" width="32" height="32" loading="lazy"><span class="glint-layer" aria-hidden="true"></span></span><span>Канцлер</span><small>1600 ₽</small></div>
+        <span class="rp-arrow" aria-hidden="true">→</span>
+        <div class="rp-step"><img src="assets/items/sword_netherite.png" alt="" width="32" height="32" loading="lazy"><span>Гегемон</span><small>2300 ₽</small></div>
+      </div>
+
+      <div class="rank-list">
+
+        <!-- Дипломат -->
+        <article class="rank-card" id="rank-diplomat">
+          <button class="rank-head" type="button" aria-expanded="false" aria-controls="rank-diplomat-body">
+            <span class="icon-wrap rank-icon-wrap"><img class="rank-icon" src="assets/items/sword_stone.png" alt="" width="48" height="48" loading="lazy" /></span>
+            <span class="rank-names">
+              <span class="rank-name">Дипломат</span>
+            </span>
+            <span class="rank-price"><strong>100 ₽</strong><small>50 грн</small></span>
+            <svg class="rank-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="rank-body" id="rank-diplomat-body">
+            <div class="rank-body-inner">
+              <div class="rank-cols">
+                <div class="rank-commands">
+                  <h3 data-i18n="label_commands">Команды</h3>
+                  <ul>
+                    <li><span class="cmd"><code>/kits</code><em data-i18n="cmd_kits_diplomat">наборы: дипломат и строитель</em></span></li>
+                    <li><span class="cmd"><code>/craft</code></span></li>
+                    <li><span class="cmd"><code>/feed</code></span></li>
+                    <li><span class="cmd"><code>/recipe</code></span></li>
+                    <li><span class="cmd"><code>/getpos</code></span></li>
+                    <li><span class="cmd cmd-text" data-i18n="cmd_chat_color">цветной чат (коды цветов в /msg)</span></li>
+                  </ul>
+                </div>
+                <div class="rank-bonuses">
+                  <h3 data-i18n="label_bonuses">Бонусы</h3>
+                  <ul>
+                    <li><span data-i18n="bonus_home">Точки дома</span><strong>3</strong></li>
+                    <li><span data-i18n="bonus_auction">Слоты на аукционе</span><strong>10</strong></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Депутат -->
+        <article class="rank-card" id="rank-deputy">
+          <button class="rank-head" type="button" aria-expanded="false" aria-controls="rank-deputy-body">
+            <span class="icon-wrap rank-icon-wrap"><img class="rank-icon" src="assets/items/sword_iron.png" alt="" width="48" height="48" loading="lazy" /></span>
+            <span class="rank-names">
+              <span class="rank-name">Депутат</span>
+            </span>
+            <span class="rank-price"><strong>250 ₽</strong><small>130 грн</small></span>
+            <svg class="rank-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="rank-body" id="rank-deputy-body">
+            <div class="rank-body-inner">
+              <div class="rank-cols">
+                <div class="rank-commands">
+                  <h3 data-i18n="label_commands">Команды</h3>
+                  <ul>
+                    <li><span class="cmd"><code>/kits</code><em data-i18n="cmd_kits_deputy">наборы: депутат и строитель</em></span></li>
+                    <li><span class="cmd"><code>/tptoggle</code></span></li>
+                    <li><span class="cmd"><code>/near</code></span></li>
+                    <li><span class="cmd"><code>/loom</code></span></li>
+                    <li><span class="cmd"><code>/carttable</code></span></li>
+                    <li><span class="cmd"><code>/hat</code></span></li>
+                    <li><span class="cmd"><code>/mail</code></span></li>
+                    <li><span class="cmd"><code>/me</code></span></li>
+                  </ul>
+                </div>
+                <div class="rank-bonuses">
+                  <h3 data-i18n="label_bonuses">Бонусы</h3>
+                  <ul>
+                    <li><span data-i18n="bonus_home">Точки дома</span><strong>5</strong></li>
+                    <li><span data-i18n="bonus_auction">Слоты на аукционе</span><strong>14</strong></li>
+                    <li class="inherit"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="bonus_inherit">все бонусы предыдущих групп</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Сенатор -->
+        <article class="rank-card" id="rank-senator">
+          <button class="rank-head" type="button" aria-expanded="false" aria-controls="rank-senator-body">
+            <span class="icon-wrap rank-icon-wrap"><img class="rank-icon" src="assets/items/sword_gold.png" alt="" width="48" height="48" loading="lazy" /></span>
+            <span class="rank-names">
+              <span class="rank-name">Сенатор</span>
+            </span>
+            <span class="rank-price"><strong>500 ₽</strong><small>250 грн</small></span>
+            <svg class="rank-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="rank-body" id="rank-senator-body">
+            <div class="rank-body-inner">
+              <div class="rank-cols">
+                <div class="rank-commands">
+                  <h3 data-i18n="label_commands">Команды</h3>
+                  <ul>
+                    <li><span class="cmd"><code>/kits</code><em data-i18n="cmd_kits_senator">наборы: сенатор и строитель</em></span></li>
+                    <li><span class="cmd"><code>/ec</code></span></li>
+                    <li><span class="cmd"><code>/ext</code></span></li>
+                    <li><span class="cmd"><code>/clear</code></span></li>
+                    <li><span class="cmd"><code>/ignore</code></span></li>
+                    <li><span class="cmd"><code>/back</code></span></li>
+                  </ul>
+                </div>
+                <div class="rank-bonuses">
+                  <h3 data-i18n="label_bonuses">Бонусы</h3>
+                  <ul>
+                    <li><span data-i18n="bonus_home">Точки дома</span><strong>7</strong></li>
+                    <li><span data-i18n="bonus_auction">Слоты на аукционе</span><strong>18</strong></li>
+                    <li class="inherit"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="bonus_inherit">все бонусы предыдущих групп</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Министр -->
+        <article class="rank-card" id="rank-minister">
+          <button class="rank-head" type="button" aria-expanded="false" aria-controls="rank-minister-body">
+            <span class="icon-wrap rank-icon-wrap"><img class="rank-icon" src="assets/items/sword_diamond.png" alt="" width="48" height="48" loading="lazy" /><span class="glint-layer" aria-hidden="true"></span></span>
+            <span class="rank-names">
+              <span class="rank-name">Министр</span>
+            </span>
+            <span class="rank-price"><strong>800 ₽</strong><small>400 грн</small></span>
+            <svg class="rank-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="rank-body" id="rank-minister-body">
+            <div class="rank-body-inner">
+              <div class="rank-cols">
+                <div class="rank-commands">
+                  <h3 data-i18n="label_commands">Команды</h3>
+                  <ul>
+                    <li><span class="cmd"><code>/kits</code><em data-i18n="cmd_kits_minister">наборы: министр и строитель</em></span></li>
+                    <li><span class="cmd"><code>/heal</code></span></li>
+                    <li><span class="cmd"><code>/repair</code></span></li>
+                    <li><span class="cmd"><code>/stonecutter</code></span></li>
+                    <li><span class="cmd"><code>/grindstone</code></span></li>
+                    <li><span class="cmd"><code>/tpauto</code></span></li>
+                    <li><span class="cmd"><code>/feed &lt;ник&gt;</code><em data-i18n="cmd_other_player">игроку</em></span></li>
+                    <li><span class="cmd"><code>/heal &lt;ник&gt;</code><em data-i18n="cmd_other_player">игроку</em></span></li>
+                    <li><span class="cmd"><code>/back</code><em data-i18n="cmd_back_anytp">после любого тп</em></span></li>
+                    <li><span class="cmd"><code>/burn</code><em data-i18n="cmd_burn_fx">визуальный эффект</em></span></li>
+                  </ul>
+                </div>
+                <div class="rank-bonuses">
+                  <h3 data-i18n="label_bonuses">Бонусы</h3>
+                  <ul>
+                    <li><span data-i18n="bonus_home">Точки дома</span><strong>10</strong></li>
+                    <li><span data-i18n="bonus_auction">Слоты на аукционе</span><strong>24</strong></li>
+                    <li class="inherit"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="bonus_inherit">все бонусы предыдущих групп</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Канцлер -->
+        <article class="rank-card" id="rank-chancellor">
+          <button class="rank-head" type="button" aria-expanded="false" aria-controls="rank-chancellor-body">
+            <span class="icon-wrap rank-icon-wrap"><img class="rank-icon" src="assets/items/sword_diamond.png" alt="" width="48" height="48" loading="lazy" /><span class="glint-layer" aria-hidden="true"></span></span>
+            <span class="rank-names">
+              <span class="rank-name">Канцлер</span>
+            </span>
+            <span class="rank-price"><strong>1600 ₽</strong><small>800 грн</small></span>
+            <svg class="rank-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="rank-body" id="rank-chancellor-body">
+            <div class="rank-body-inner">
+              <div class="rank-cols">
+                <div class="rank-commands">
+                  <h3 data-i18n="label_commands">Команды</h3>
+                  <ul>
+                    <li><span class="cmd"><code>/kits</code><em data-i18n="cmd_kits_chancellor">наборы: канцлер и строитель</em></span></li>
+                    <li><span class="cmd"><code>/fly</code><em data-i18n="cmd_fly_basic">базовый</em></span></li>
+                    <li><span class="cmd"><code>/god</code></span></li>
+                    <li><span class="cmd"><code>/repair all</code></span></li>
+                    <li><span class="cmd"><code>/ptime</code></span></li>
+                    <li><span class="cmd"><code>/pweather</code></span></li>
+                    <li><span class="cmd"><code>/top</code></span></li>
+                    <li><span class="cmd"><code>/jump</code></span></li>
+                    <li><span class="cmd"><code>/workbench</code></span></li>
+                    <li><span class="cmd"><code>/anvil</code></span></li>
+                    <li><span class="cmd cmd-text" data-i18n="cmd_chat_global">глобальный чат с цветными префиксами</span></li>
+                  </ul>
+                </div>
+                <div class="rank-bonuses">
+                  <h3 data-i18n="label_bonuses">Бонусы</h3>
+                  <ul>
+                    <li><span data-i18n="bonus_home">Точки дома</span><strong>15</strong></li>
+                    <li><span data-i18n="bonus_auction">Слоты на аукционе</span><strong>30</strong></li>
+                    <li class="inherit"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="bonus_inherit">все бонусы предыдущих групп</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Гегемон -->
+        <article class="rank-card" id="rank-hegemon">
+          <button class="rank-head" type="button" aria-expanded="false" aria-controls="rank-hegemon-body">
+            <span class="icon-wrap rank-icon-wrap"><img class="rank-icon" src="assets/items/sword_netherite.png" alt="" width="48" height="48" loading="lazy" /></span>
+            <span class="rank-names">
+              <span class="rank-name">Гегемон</span>
+            </span>
+            <span class="rank-price"><strong>2300 ₽</strong><small>1150 грн</small></span>
+            <svg class="rank-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="rank-body" id="rank-hegemon-body">
+            <div class="rank-body-inner">
+              <div class="rank-cols">
+                <div class="rank-commands">
+                  <h3 data-i18n="label_commands">Команды</h3>
+                  <ul>
+                    <li><span class="cmd"><code>/kits</code><em data-i18n="cmd_kits_hegemon">наборы: гегемон и строитель</em></span></li>
+                    <li><span class="cmd"><code>/fly</code><em data-i18n="cmd_fly_full">полноценный</em></span></li>
+                    <li><span class="cmd"><code>/fly speed</code></span></li>
+                    <li><span class="cmd"><code>/invsee</code></span></li>
+                    <li><span class="cmd"><code>/ec &lt;ник&gt;</code></span></li>
+                    <li><span class="cmd"><code>/lightning</code></span></li>
+                    <li><span class="cmd"><code>/powertool</code></span></li>
+                    <li><span class="cmd"><code>/nick</code></span></li>
+                  </ul>
+                </div>
+                <div class="rank-bonuses">
+                  <h3 data-i18n="label_bonuses">Бонусы</h3>
+                  <ul>
+                    <li><span data-i18n="bonus_home">Точки дома</span><strong data-i18n="unlimited">Безлимит</strong></li>
+                    <li><span data-i18n="bonus_auction">Слоты на аукционе</span><strong data-i18n="unlimited">Безлимит</strong></li>
+                    <li class="inherit"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="bonus_inherit">все бонусы предыдущих групп</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== HOW TO START ===== -->
+    <section id="start" class="section tutorial" aria-labelledby="tut-title">
+      <h2 id="tut-title" class="section-title" data-i18n="tut_title">Как начать играть</h2>
+      <p class="section-sub" data-i18n="tut_java_note">Minecraft Java Edition · поддерживаемые версии: 1.21.4+</p>
+
+      <div class="warn-banner" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <p data-i18n="tut_bedrock">RetroMine официально не поддерживает Bedrock Edition. Сервер работает только на Java Edition.</p>
+      </div>
+
+      <div class="tut-grid">
+        <div class="tut-card">
+          <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            <span data-i18n="tut_pc_title">На компьютере</span>
+          </h3>
+          <ol class="steps">
+            <li><span class="step-num mc-num">01</span><span data-i18n="tut_pc_1">Установите Minecraft Java Edition.</span></li>
+            <li><span class="step-num mc-num">02</span><span data-i18n="tut_pc_2">Выберите версию 1.21.4 или более новую.</span></li>
+            <li><span class="step-num mc-num">03</span><span data-i18n="tut_pc_3">Запустите игру.</span></li>
+            <li><span class="step-num mc-num">04</span><span data-i18n="tut_pc_4">Откройте «Сетевая игра».</span></li>
+            <li><span class="step-num mc-num">05</span><span data-i18n="tut_pc_5">Нажмите «Добавить сервер».</span></li>
+            <li><span class="step-num mc-num">06</span><span data-i18n-html="tut_pc_6">Введите адрес: <code>play.retromine.fun</code></span></li>
+            <li><span class="step-num mc-num">07</span><span data-i18n="tut_pc_7">Разрешите загрузку серверного ресурспака при подключении.</span></li>
+          </ol>
+        </div>
+
+        <div class="tut-card">
+          <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            <span data-i18n="tut_phone_title">С телефона</span>
+          </h3>
+          <p class="launcher-note" data-i18n="tut_phone_launchers">Лаунчеры для телефонов:</p>
+          <div class="launcher-chips">
+            <span class="launcher-chip">Fold Craft Launcher</span>
+            <span class="launcher-chip">Mojo Launcher</span>
+            <span class="launcher-chip">Pojav Launcher</span>
+          </div>
+          <ol class="steps">
+            <li><span class="step-num mc-num">01</span><span data-i18n="tut_phone_1">Установите лаунчер.</span></li>
+            <li><span class="step-num mc-num">02</span><span data-i18n="tut_phone_2">Авторизуйтесь в Minecraft Java Edition.</span></li>
+            <li><span class="step-num mc-num">03</span><span data-i18n="tut_phone_3">Установите версию 1.21.4 или новее.</span></li>
+            <li><span class="step-num mc-num">04</span><span data-i18n="tut_phone_4">Запустите Java Edition.</span></li>
+            <li><span class="step-num mc-num">05</span><span data-i18n="tut_phone_5">Добавьте сервер.</span></li>
+            <li><span class="step-num mc-num">06</span><span data-i18n-html="tut_phone_6">Введите адрес: <code>play.retromine.fun</code></span></li>
+            <li><span class="step-num mc-num">07</span><span data-i18n="tut_phone_7">Разрешите загрузку серверного ресурспака.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="rp-note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span data-i18n="tut_rp_note">Сервер использует серверный ресурспак — при подключении разрешите его загрузку.</span>
+      </p>
+    </section>
+
+    <!-- ===== UPDATES & NEWS (чендж лог сервера) ===== -->
+    <section id="updates" class="section updates" aria-labelledby="updates-title">
+      <h2 id="updates-title" class="section-title" data-i18n="updates_title">Обновления и Новости</h2>
+      <p class="section-sub" data-i18n="updates_sub">Чендж лог сервера: администраторы пишут обновления здесь.</p>
+
+      <!-- Живые блоки администраторов («Чендж лог»), рендерятся js/changelog.js -->
+      <div id="adminComposers" class="composer-list" hidden></div>
+
+      <div id="updatesFeed" class="post-list">
+        <p class="updates-empty" data-i18n="updates_empty">Обновлений пока нет.</p>
+      </div>
+    </section>
+
+    <!-- ===== PRO RETROMINE ===== -->
+    <section id="why" class="section why" aria-labelledby="why-title">
+      <h2 id="why-title" class="section-title" data-i18n="why_title">Про RetroMine</h2>
+      <div class="why-grid">
+        <div class="feature-card">
+          <span class="feature-num mc-num">01</span>
+          <span class="feature-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+          </span>
+          <h3 data-i18n="why_1_t">Военно-политический формат</h3>
+          <p data-i18n="why_1_d">Политика, дипломатия, экономика и конфликты — всё в одном проекте.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num mc-num">02</span>
+          <span class="feature-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </span>
+          <h3 data-i18n="why_2_t">Реальная карта мира</h3>
+          <p data-i18n="why_2_d">Игровой мир построен по реальной карте мира.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num mc-num">03</span>
+          <span class="feature-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+          </span>
+          <h3 data-i18n="why_3_t">Версии 1.21.4+</h3>
+          <p data-i18n="why_3_d">Сервер работает на Minecraft Java Edition 1.21.4 и новее.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num mc-num">04</span>
+          <span class="feature-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </span>
+          <h3 data-i18n="why_4_t">Серверный ресурспак</h3>
+          <p data-i18n="why_4_d">Применяется автоматически — просто разрешите загрузку при подключении.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num mc-num">05</span>
+          <span class="feature-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
+          </span>
+          <h3 data-i18n="why_5_t">Экономика и донат</h3>
+          <p data-i18n="why_5_d">Привилегии, кейсы и валюта в магазине.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num mc-num">06</span>
+          <span class="feature-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </span>
+          <h3 data-i18n="why_6_t">Политические ранги</h3>
+          <p data-i18n="why_6_d">От Дипломата до Гегемона — шесть степеней власти.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WORDMARK DIVIDER (gradient text, like the original) ===== -->
+    <div class="wordmark" aria-hidden="true">RETROMINE</div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer-wrap">
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="RetroMine">
+          <img src="assets/icons/logo.png" alt="RetroMine" class="brand-logo" width="40" height="40" />
+          <span class="brand-name">RetroMine</span>
+        </a>
+        <p class="footer-desc" data-i18n="footer_desc">Военно-политический Minecraft-сервер: политика, дипломатия, экономика и конфликты на реальной карте мира.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title" data-i18n="footer_nav_title">Навигация</p>
+        <a href="#updates" data-i18n="nav_updates">Обновления и Новости</a>
+        <a href="#shop" data-i18n="nav_donate">Донат</a>
+        <a href="GITBOOK_URL_PLACEHOLDER" data-placeholder-link data-i18n="nav_docs">Документация</a>
+        <a href="https://map.retromine.fun" target="_blank" rel="noopener noreferrer" data-i18n="nav_map">Онлайн карта</a>
+        <a href="https://discord.gg/Pkc2mbRM7" target="_blank" rel="noopener noreferrer" data-i18n="nav_help">Помощь</a>
+        <a href="GITBOOK_RULES_URL_PLACEHOLDER" data-placeholder-link data-i18n="nav_rules">Правила</a>
+      </div>
+      <div class="footer-col footer-lang">
+        <p class="footer-col-title" data-i18n="footer_lang_title">Язык</p>
+        <label class="lang-switch lang-switch-lg">
+          <select data-lang-select aria-label="Язык сайта">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="uk">Українська</option>
+          </select>
+        </label>
+      </div>
+    </footer>
+    <p class="copyright">© <span id="year">2026</span> RetroMine. <span data-i18n="copyright_rights">Все права защищены.</span></p>
+  </div>
+</div>
+
+<!-- ===== MOBILE MENU (sheet, like the original) ===== -->
+<div id="mobileMenu" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close-menu></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="sheet-head">
+      <span class="brand-name">RetroMine</span>
+      <button class="icon-btn" type="button" data-close-menu data-i18n-aria="aria_menu_close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <nav class="sheet-nav" aria-label="Мобильная навигация">
+      <button id="accountBtnMobile" class="sheet-account" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span data-i18n="cabinet_btn">Личный кабинет</span>
+      </button>
+      <a href="#updates" data-close-menu data-i18n="nav_updates">Обновления и Новости</a>
+      <a href="#shop" data-close-menu data-i18n="nav_donate">Донат</a>
+      <a href="GITBOOK_URL_PLACEHOLDER" data-placeholder-link data-i18n="nav_docs">Документация</a>
+      <a href="https://map.retromine.fun" target="_blank" rel="noopener noreferrer" data-i18n="nav_map">Онлайн карта</a>
+      <a href="https://discord.gg/Pkc2mbRM7" target="_blank" rel="noopener noreferrer" data-i18n="nav_help">Помощь</a>
+      <a href="GITBOOK_RULES_URL_PLACEHOLDER" data-placeholder-link data-i18n="nav_rules">Правила</a>
+    </nav>
+    <div class="sheet-foot">
+      <label class="lang-switch">
+        <select data-lang-select aria-label="Язык сайта">
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+          <option value="uk">UK</option>
+        </select>
+      </label>
+      <button id="themeToggleMobile" class="icon-btn" type="button" data-close-menu data-i18n-aria="aria_theme_toggle">
+        <svg class="ico-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="ico-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.342-.215.825-.003.803.401"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT / CHECKOUT MODAL (stub, API-ready) ===== -->
+<div id="productModal" class="modal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="icon-btn modal-close" type="button" data-close-modal data-i18n-aria="modal_close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="modal-icon"><img id="modalIcon" src="" alt="" width="80" height="80" /><span id="modalGlint" class="glint-layer" hidden></span></div>
+    <h3 id="modalTitle" class="modal-title"></h3>
+    <p class="modal-price" id="modalPrice"></p>
+    <div class="modal-divider" role="presentation"></div>
+    <p class="modal-note" data-i18n="modal_note">Платёжная система сейчас настраивается. Как только оплата заработает, заказ оформится прямо здесь.</p>
+    <a class="btn btn-primary btn-block" href="https://discord.gg/Pkc2mbRM7" target="_blank" rel="noopener noreferrer">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span data-i18n="modal_discord">Написать в Discord</span>
+    </a>
+  </div>
+</div>
+
+<!-- ===== ACCOUNT MODAL (личный кабинет игрока) ===== -->
+<div id="accountModal" class="modal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel modal-panel-lg" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <button class="icon-btn modal-close" type="button" data-close-modal data-i18n-aria="modal_close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <h3 id="accountTitle" class="modal-title" data-i18n="cabinet_title">Личный кабинет</h3>
+    <div id="accountBody" class="cabinet"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js" defer></script>
+<script src="js/firebase-config.js" defer></script>
+<script src="js/realtime.js" defer></script>
+<script src="js/account.js" defer></script>
+<script src="js/changelog.js" defer></script>
+<script src="js/shop.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

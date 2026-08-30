@@ -1,0 +1,53 @@
+rules_version = '2';
+
+/* RetroMine — правила Firestore для режима реального времени на Firebase.
+   Раскладка:
+     players/{nickLower}  — профиль игрока (читается после входа)
+     posts/{postId}       — опубликованные обновления
+     drafts/{nickLower}   — черновики администраторов
+
+   ADMIN_NICKS должны совпадать с server/server.js и js/changelog.js. */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function nick() {
+      // Firebase Auth хранит e-mail <ник>@<домен>
+      return request.auth.token.email.split('@')[0].lower();
+    }
+
+    function isAdmin() {
+      return isSignedIn() && nick() in ['1m_ne1tr0', 's0nd3r', 'morsonovich'];
+    }
+
+    function isOwner(nickLower) {
+      return isSignedIn() && nick() == nickLower;
+    }
+
+    /* Профили: никто не редактирует их с сайта — только ваш бэкенд/плагин. */
+    match /players/{nickLower} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    /* Опубликованные обновления: читают все, пишут только администраторы.
+       Реакции разрешены всем (в том числе анонимным посетителям). */
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow delete: if isAdmin();
+      allow update: if isAdmin()
+                    || (request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly(['reactions', 'voters']));
+    }
+
+    /* Черновики: администратор правит только свой. */
+    match /drafts/{nickLower} {
+      allow read: if true;
+      allow write: if isAdmin() && isOwner(nickLower);
+    }
+  }
+}
